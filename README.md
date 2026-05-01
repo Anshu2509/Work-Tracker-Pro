@@ -174,7 +174,7 @@ git init
 git add .
 git commit -m "Initial commit - Work Tracker Pro"
 git branch -M main
-git remote add origin https://github.com/your-username/work-tracker-pro.git
+git remote add origin https://github.com/Anshu2509/work-tracker-pro.git
 git push -u origin main
 ```
 
