@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Tracker Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="dashboard">
+
+    <!-- ── Header ── -->
+    <header class="glass-card header-card">
+      <div class="header-left">
+        <div class="logo-mark"><i class="fa-solid fa-bolt-lightning"></i></div>
+        <div>
+          <h1>Work Tracker <span class="pro-badge">PRO</span></h1>
+          <!-- Display current logged-in user name -->
+          <p class="tagline">Welcome back, <strong>{{ name }}</strong> | <a href="/logout" style="color: var(--high); text-decoration: none;">Logout</a></p>
+        </div>
+      </div>
+      <div class="clock-block">
+        <div id="liveTime" class="live-time">00:00:00</div>
+        <div id="liveDate" class="live-date">Monday, January 1</div>
+      </div>
+    </header>
+
+    <!-- ── Add Task Form ── -->
+    <section class="glass-card form-card">
+      <h2 class="section-title"><i class="fa-solid fa-circle-plus"></i> New Task</h2>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label for="taskInput"><i class="fa-solid fa-pen-nib"></i> Task Description</label>
+          <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off" />
+        </div>
+
+        <!-- NEW: Notification Email Field -->
+        <div class="field full">
+          <label for="taskEmail"><i class="fa-solid fa-envelope"></i> Notification Email</label>
+          <input type="email" id="taskEmail" placeholder="your-email@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label for="taskDate"><i class="fa-solid fa-calendar-days"></i> Due Date</label>
+          <input type="date" id="taskDate" />
+        </div>
+
+        <div class="field">
+          <label for="taskTime"><i class="fa-regular fa-clock"></i> Due Time</label>
+          <input type="time" id="taskTime" />
+        </div>
+
+        <div class="field">
+          <label for="taskPriority"><i class="fa-solid fa-signal"></i> Priority</label>
+          <select id="taskPriority">
+            <option value="High">🔴 High</option>
+            <option value="Medium" selected>🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+          </select>
+        </div>
+
+        <div class="field btn-field">
+          <button id="addBtn" class="btn-primary">
+            <i class="fa-solid fa-plus"></i> Add Task
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Task List ── -->
+    <section class="glass-card tasks-card">
+      <div class="tasks-header">
+        <h2 class="section-title"><i class="fa-solid fa-list-check"></i> Your Private Tasks</h2>
+        <div class="header-actions">
+          <span id="taskCount" class="count-badge">0 tasks</span>
+          <button id="clearAll" class="btn-ghost btn-danger">
+            <i class="fa-solid fa-trash-can"></i> Clear All
+          </button>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list">
+        <!-- populated by JS -->
+      </ul>
+
+      <div id="emptyState" class="empty-state">
+        <i class="fa-regular fa-calendar-check"></i>
+        <p>Your list is clear. Add a task to get started!</p>
+      </div>
+    </section>
+
+  </div><!-- /dashboard -->
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

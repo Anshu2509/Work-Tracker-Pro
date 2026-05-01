@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Work Tracker Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="dashboard" style="max-width: 450px; margin-top: 80px;">
+    <header class="glass-card header-card" style="justify-content: center; text-align: center;">
+      <div class="header-left" style="flex-direction: column; gap: 10px;">
+        <div class="logo-mark"><i class="fa-solid fa-bolt-lightning"></i></div>
+        <h1>Work Tracker <span class="pro-badge">PRO</span></h1>
+      </div>
+    </header>
+
+    <section class="glass-card form-card">
+      <h2 class="section-title"><i class="fa-solid fa-right-to-bracket"></i> Login</h2>
+      
+      <form action="{{ url_for('login') }}" method="POST" class="form-grid" style="grid-template-columns: 1fr;">
+        <div class="field">
+          <label for="username"><i class="fa-solid fa-user"></i> Username</label>
+          <input type="text" name="username" id="username" placeholder="Enter your username" required autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" name="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+
+        <div class="field btn-field" style="margin-top: 10px;">
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-sign-in-alt"></i> Sign In
+          </button>
+        </div>
+      </form>
+
+      <div style="margin-top: 20px; text-align: center;">
+        <p class="tagline">Don't have an account? <a href="{{ url_for('signup') }}" style="color: var(--accent-1); font-weight: 600; text-decoration: none;">Sign Up here</a></p>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
